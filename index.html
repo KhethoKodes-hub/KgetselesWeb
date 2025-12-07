@@ -1,0 +1,1139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kgetseles Trading Pty Ltd - Electrical, Construction & Supply</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow-x: hidden;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 1rem 0;
+            transition: all 0.3s ease;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #ff6b35, #ff4500);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #333;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: #ff6b35;
+            transform: translateY(-2px);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(135deg, #ff6b35, #ff4500);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            padding: 5px;
+            z-index: 1001;
+        }
+
+        .menu-toggle span {
+            width: 25px;
+            height: 3px;
+            background: #ff6b35;
+            transition: 0.3s;
+            border-radius: 2px;
+        }
+
+        .menu-toggle.active span:nth-child(1) {
+            transform: rotate(45deg) translate(6px, 6px);
+        }
+
+        .menu-toggle.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .menu-toggle.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(6px, -6px);
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(135deg, rgba(255, 107, 53, 0.9), rgba(255, 69, 0, 0.8)),
+                        url('https://images.unsplash.com/photo-1621905251918-48416bd8575a?w=1600&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            position: relative;
+            padding: 0 1rem;
+        }
+
+        @media (max-width: 768px) {
+            .hero {
+                background-attachment: scroll;
+            }
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.3);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 900px;
+            padding: 2rem;
+            width: 100%;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            animation: fadeInUp 1s;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            animation: fadeInUp 1s 0.3s both;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1rem 3rem;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            border: 2px solid white;
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: all 0.3s;
+            animation: fadeInUp 1s 0.6s both;
+            cursor: pointer;
+        }
+
+        .cta-button:hover {
+            background: white;
+            color: #ff6b35;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(255, 107, 53, 0.5);
+        }
+
+        /* About Section */
+        .about {
+            padding: 6rem 2rem;
+            background: linear-gradient(135deg, #fff 0%, #fff5f2 100%);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 3rem;
+            margin-bottom: 3rem;
+            background: linear-gradient(135deg, #ff6b35, #ff4500);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1.2;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .about-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            padding: 2rem;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 107, 53, 0.2);
+            transition: all 0.3s;
+        }
+
+        .about-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(255, 107, 53, 0.2);
+            background: rgba(255, 255, 255, 0.9);
+        }
+
+        .about-card h3 {
+            color: #ff6b35;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        /* Services Section */
+        .services {
+            padding: 6rem 2rem;
+            background: linear-gradient(135deg, rgba(255, 107, 53, 0.05), rgba(255, 69, 0, 0.05)),
+                        url('https://images.unsplash.com/photo-1513467535987-fd81bc7d62f8?w=1600&q=80');
+            background-size: cover;
+            background-attachment: fixed;
+            position: relative;
+        }
+
+        @media (max-width: 768px) {
+            .services {
+                background-attachment: scroll;
+            }
+        }
+
+        .services::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(255, 255, 255, 0.95);
+        }
+
+        .services .container {
+            position: relative;
+            z-index: 1;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: linear-gradient(135deg, rgba(255, 107, 53, 0.1), rgba(255, 255, 255, 0.9));
+            backdrop-filter: blur(10px);
+            padding: 2.5rem;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 107, 53, 0.3);
+            transition: all 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 107, 53, 0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .service-card:hover::before {
+            left: 100%;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 25px 50px rgba(255, 107, 53, 0.3);
+            background: linear-gradient(135deg, rgba(255, 107, 53, 0.2), rgba(255, 255, 255, 1));
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .service-card h3 {
+            color: #ff6b35;
+            margin-bottom: 1rem;
+            font-size: 1.8rem;
+        }
+
+        .service-card ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .service-card li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .service-card li::before {
+            content: '⚡';
+            position: absolute;
+            left: 0;
+            color: #ff6b35;
+        }
+
+        /* Values Section */
+        .values {
+            padding: 6rem 2rem;
+            background: linear-gradient(135deg, #ff6b35 0%, #ff4500 100%);
+            color: white;
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .value-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 2rem;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .value-card:hover {
+            transform: translateY(-10px) rotate(2deg);
+            background: rgba(255, 255, 255, 0.2);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .value-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Projects Section */
+        .projects {
+            padding: 6rem 2rem;
+            background: linear-gradient(135deg, #fff 0%, #ffe8e0 100%);
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .project-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(255, 107, 53, 0.3);
+        }
+
+        .project-header {
+            background: linear-gradient(135deg, #ff6b35, #ff4500);
+            color: white;
+            padding: 1.5rem;
+        }
+
+        .project-body {
+            padding: 1.5rem;
+        }
+
+        .project-value {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #ff6b35;
+            margin-top: 1rem;
+        }
+
+        .project-status {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            background: #4CAF50;
+            color: white;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin-top: 1rem;
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 6rem 2rem;
+            background: linear-gradient(135deg, rgba(255, 107, 53, 0.9), rgba(255, 69, 0, 0.8)),
+                        url('https://images.unsplash.com/photo-1516937941344-00b4e0337589?w=1600&q=80');
+            background-size: cover;
+            background-attachment: fixed;
+            color: white;
+            position: relative;
+        }
+
+        @media (max-width: 768px) {
+            .contact {
+                background-attachment: scroll;
+            }
+        }
+
+        .contact::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.4);
+        }
+
+        .contact .container {
+            position: relative;
+            z-index: 1;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .contact-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 2rem;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            transition: all 0.3s;
+        }
+
+        .contact-card:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: scale(1.05);
+        }
+
+        .contact-card h3 {
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        /* Footer */
+        footer {
+            background: #1a1a1a;
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            color: #ff6b35;
+            margin-bottom: 1rem;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 2rem;
+            margin-top: 2rem;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Mobile Responsive - Enhanced */
+        @media (max-width: 1200px) {
+            .hero h1 {
+                font-size: 3.5rem;
+            }
+            
+            .container {
+                padding: 0 1.5rem;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 3rem;
+            }
+            
+            .hero p {
+                font-size: 1.3rem;
+            }
+            
+            .section-title {
+                font-size: 2.5rem;
+            }
+            
+            .about-grid,
+            .services-grid,
+            .values-grid,
+            .projects-grid,
+            .contact-grid {
+                gap: 1.5rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-container {
+                padding: 0 1rem;
+            }
+            
+            .nav-links {
+                position: fixed;
+                right: -100%;
+                top: 70px;
+                flex-direction: column;
+                background: rgba(255, 255, 255, 0.98);
+                backdrop-filter: blur(20px);
+                width: 100%;
+                padding: 2rem;
+                transition: right 0.3s ease-in-out;
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+                height: calc(100vh - 70px);
+                overflow-y: auto;
+            }
+
+            .nav-links.active {
+                right: 0;
+            }
+
+            .nav-links li {
+                text-align: center;
+                padding: 1rem 0;
+            }
+
+            .nav-links a {
+                font-size: 1.2rem;
+                padding: 0.5rem 0;
+                display: block;
+            }
+
+            .menu-toggle {
+                display: flex;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+                padding: 0 1rem;
+            }
+
+            .hero p {
+                font-size: 1.2rem;
+                padding: 0 1rem;
+            }
+
+            .hero-content {
+                padding: 1rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+                margin-bottom: 2rem;
+            }
+
+            .about,
+            .services,
+            .values,
+            .projects,
+            .contact {
+                padding: 4rem 1rem;
+            }
+
+            .container {
+                padding: 0 1rem;
+            }
+
+            .about-grid,
+            .services-grid,
+            .values-grid,
+            .projects-grid,
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .service-card,
+            .about-card,
+            .value-card,
+            .project-card,
+            .contact-card {
+                padding: 1.5rem;
+                margin: 0 auto;
+                max-width: 100%;
+            }
+
+            .service-card ul li {
+                font-size: 0.95rem;
+                padding: 0.4rem 0;
+            }
+
+            .project-body p {
+                margin-bottom: 0.8rem;
+                font-size: 0.95rem;
+            }
+
+            .project-value {
+                font-size: 1.5rem;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .footer-section {
+                padding: 1rem 0;
+            }
+
+            .cta-button {
+                padding: 0.8rem 2rem;
+                font-size: 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+            
+            .logo {
+                font-size: 1.5rem;
+            }
+            
+            .service-card h3,
+            .about-card h3,
+            .value-card h3,
+            .contact-card h3 {
+                font-size: 1.3rem;
+            }
+            
+            .service-icon,
+            .value-icon {
+                font-size: 2.5rem;
+            }
+            
+            .cta-button {
+                width: 100%;
+                max-width: 300px;
+                text-align: center;
+            }
+            
+            .project-header h3 {
+                font-size: 1.2rem;
+            }
+            
+            .contact-card p {
+                font-size: 0.95rem;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            
+            .hero p {
+                font-size: 0.9rem;
+            }
+            
+            .section-title {
+                font-size: 1.6rem;
+            }
+            
+            .service-card,
+            .about-card,
+            .value-card,
+            .project-card,
+            .contact-card {
+                padding: 1rem;
+            }
+        }
+
+        /* Touch device optimizations */
+        @media (hover: none) and (pointer: coarse) {
+            .service-card:hover,
+            .about-card:hover,
+            .value-card:hover,
+            .project-card:hover,
+            .contact-card:hover {
+                transform: none;
+            }
+            
+            .nav-links a:hover {
+                transform: none;
+            }
+            
+            .cta-button:hover {
+                transform: none;
+            }
+        }
+
+        /* Print styles */
+        @media print {
+            .hero {
+                height: auto;
+                background: none;
+                color: #333;
+            }
+            
+            .cta-button {
+                display: none;
+            }
+            
+            nav {
+                position: static;
+                background: white;
+            }
+            
+            .menu-toggle {
+                display: none;
+            }
+            
+            .nav-links {
+                position: static;
+                display: flex;
+                background: none;
+                box-shadow: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo">KGETSELES</div>
+            <div class="menu-toggle" onclick="toggleMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>KGETSELES TRADING PTY LTD</h1>
+            <p>Electrical Works, General Construction & Supply Excellence</p>
+            <a href="contact.html" class="cta-button">Get Started</a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="container">
+            <h2 class="section-title">About Us</h2>
+            <p style="text-align: center; max-width: 900px; margin: 0 auto 3rem; font-size: 1.2rem; line-height: 1.8;">
+                Kgetseles Trading Pty Ltd is a 100% black-owned Level 1 BBBEE company guided by principles of good governance. 
+                We are goal-oriented and visionary in satisfying the needs of local people through offering reputable services to our clients.
+            </p>
+            <div class="about-grid">
+                <div class="about-card">
+                    <h3>🎯 Our Vision</h3>
+                    <p>To become an innovative company that adds value to shareholders, clients, and employees while maintaining competitive advantage in every industry we serve.</p>
+                </div>
+                <div class="about-card">
+                    <h3>💎 Quality Service</h3>
+                    <p>We provide courteous, prompt, and dependable service with a reputation for timely deliveries and top-notch market service that exceeds expectations.</p>
+                </div>
+                <div class="about-card">
+                    <h3>🤝 Community Focus</h3>
+                    <p>Contributing to socio-economic development by empowering youth, women, and communities through employment opportunities and social investment initiatives.</p>
+                </div>
+                <div class="about-card">
+                    <h3>⚙️ Expertise</h3>
+                    <p>Skilled and experienced in all operations with extensive market knowledge, establishing us as major players in electrical works, construction, and supply.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <div class="container">
+            <h2 class="section-title">Our Services</h2>
+            <div class="services-grid">
+                <!-- Electrical Works -->
+                <div class="service-card">
+                    <div class="service-icon">⚡</div>
+                    <h3>Electrical Works</h3>
+                    <ul>
+                        <li>Power Factor Boards Repairs & Building</li>
+                        <li>C.O.C Issuing (Domestic, Commercial, Industrial)</li>
+                        <li>LV and MV Installations up to 32KV</li>
+                        <li>Mini Subs Installation & Maintenance</li>
+                        <li>Generator Supply & Installation</li>
+                        <li>Electrical Design & Drawing</li>
+                        <li>24/7 Electrician on Call</li>
+                        <li>Pre-Commissioning & Commissioning</li>
+                    </ul>
+                </div>
+
+                <!-- General Construction -->
+                <div class="service-card">
+                    <div class="service-icon">🏗️</div>
+                    <h3>General Construction</h3>
+                    <ul>
+                        <li>Building Construction & Maintenance</li>
+                        <li>Building Renovations & Alterations</li>
+                        <li>Tiling & Painting Services</li>
+                        <li>Plumbing & Tubing Services</li>
+                        <li>Drainage & Sewer Network</li>
+                        <li>Water Reticulation</li>
+                        <li>Pipeline Construction</li>
+                        <li>On-site Project Management</li>
+                    </ul>
+                </div>
+
+                <!-- General Supply -->
+                <div class="service-card">
+                    <div class="service-icon">📦</div>
+                    <h3>General Supply</h3>
+                    <ul>
+                        <li>Hampers & Groceries</li>
+                        <li>Safety Wear & Heavy Duty Products</li>
+                        <li>Industrial Safety Equipment</li>
+                        <li>Construction Materials</li>
+                        <li>Cleaning Materials</li>
+                        <li>Protective Wear for Mines</li>
+                        <li>Corporate Uniforms</li>
+                        <li>SABS Approved Materials</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Values Section -->
+    <section class="values">
+        <div class="container">
+            <h2 class="section-title" style="color: white;">Our Core Values</h2>
+            <div class="values-grid">
+                <div class="value-card">
+                    <div class="value-icon">🛡️</div>
+                    <h3>Safety & Respect</h3>
+                    <p>Zero harm approach with superior safety standards and employee welfare</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">🏆</div>
+                    <h3>Pride & Integrity</h3>
+                    <p>Taking pride in our skills and maintaining the highest standards of integrity</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">📚</div>
+                    <h3>Knowledge</h3>
+                    <p>Continuous learning through training programs and skills development</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">💡</div>
+                    <h3>Initiative & Innovation</h3>
+                    <p>Developing innovative solutions and custom designs for our clients</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="projects" id="projects">
+        <div class="container">
+            <h2 class="section-title">Featured Projects</h2>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <div class="project-header">
+                        <h3>FM Infrastructure</h3>
+                        <p>Kgosi Shope Senior Secondary School</p>
+                    </div>
+                    <div class="project-body">
+                        <p><strong>Scope:</strong> Construction of Replacement Learning Areas - Mechanical Installation & Supply</p>
+                        <p><strong>Client Contact:</strong> Benedict Famu</p>
+                        <div class="project-value">R5,288,198.03</div>
+                        <span class="project-status">Completed</span>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-header">
+                        <h3>Anglo American</h3>
+                        <p>General Construction Maintenance</p>
+                    </div>
+                    <div class="project-body">
+                        <p><strong>Scope:</strong> Painting, Ceiling, Tiles and General Construction Maintenance Works</p>
+                        <p><strong>Client Contact:</strong> Masitona Tsotetsi</p>
+                        <div class="project-value">R716,184.54</div>
+                        <span class="project-status">Completed</span>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-header">
+                        <h3>Anglo American</h3>
+                        <p>Plant Equipment Installation</p>
+                    </div>
+                    <div class="project-body">
+                        <p><strong>Scope:</strong> Installation and Maintenance of Plant Equipment</p>
+                        <p><strong>Client Contact:</strong> Aobakwe Kgaje</p>
+                        <div class="project-value">R1,042,015.44</div>
+                        <span class="project-status">Completed</span>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-header">
+                        <h3>A and P Civils</h3>
+                        <p>Electrical Building Work</p>
+                    </div>
+                    <div class="project-body">
+                        <p><strong>Scope:</strong> Electrical Building Work</p>
+                        <p><strong>Client Contact:</strong> Aluwani Pandelani</p>
+                        <div class="project-value">R450,000.00</div>
+                        <span class="project-status">Completed</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <h2 class="section-title" style="color: white;">Get In Touch</h2>
+            <div class="contact-grid">
+                <div class="contact-card">
+                    <h3>📞 Contact Information</h3>
+                    <p><strong>Phone:</strong> +27 72 998 1282</p>
+                    <p><strong>Email:</strong> lesleymantsa@gmail.com</p>
+                    <p><strong>Registration:</strong> 2020/232189/07</p>
+                    <p><strong>Tax Number:</strong> 9121960240</p>
+                </div>
+
+                <div class="contact-card">
+                    <h3>📍 Kuruman Office</h3>
+                    <p>Number 873A Retsweletse Street</p>
+                    <p>Takeng Section, Batlharos</p>
+                    <p>Kuruman, 8460</p>
+                    <p>Northern Cape</p>
+                </div>
+
+                <div class="contact-card">
+                    <h3>📍 Madibogo Office</h3>
+                    <p>Number 1917 Setlhwatlwe Sec</p>
+                    <p>Madibogo, 2772</p>
+                    <p>North West</p>
+                </div>
+
+                <div class="contact-card">
+                    <h3>📍 Soweto Office</h3>
+                    <p>Number 265 Mokgatla Street</p>
+                    <p>Moletsane</p>
+                    <p>Soweto, 1868</p>
+                    <p>Johannesburg</p>
+                </div>
+            </div>
+
+            <div style="margin-top: 3rem; text-align: center;">
+                <div class="contact-card" style="max-width: 600px; margin: 0 auto;">
+                    <h3>🏦 Banking Details</h3>
+                    <p><strong>Account Holder:</strong> Kgetseles Trading Pty Ltd</p>
+                    <p><strong>Bank:</strong> FNB</p>
+                    <p><strong>Account Number:</strong> 628 530 135 99</p>
+                    <p><strong>Branch:</strong> Kathu (Branch Code: 250 655)</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>About Kgetseles</h3>
+                <p>100% Black-Owned, Level 1 BBBEE Company providing exceptional electrical, construction, and supply services across South Africa.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <p><a href="#services" style="color: white; text-decoration: none;">Services</a></p>
+                <p><a href="#projects" style="color: white; text-decoration: none;">Projects</a></p>
+                <p><a href="#contact" style="color: white; text-decoration: none;">Contact</a></p>
+            </div>
+            <div class="footer-section">
+                <h3>Service Areas</h3>
+                <p>Kuruman, Northern Cape</p>
+                <p>Soweto, Johannesburg</p>
+                <p>Madibogo, North West</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Kgetseles Trading Pty Ltd. All rights reserved.</p>
+            <p>Registration: 2020/232189/07 | Level 1 BBBEE</p>
+        </div>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            const navLinks = document.getElementById('navLinks');
+            const menuToggle = document.querySelector('.menu-toggle');
+            navLinks.classList.toggle('active');
+            menuToggle.classList.toggle('active');
+        }
+
+        // Close menu when clicking outside on mobile
+        document.addEventListener('click', function(event) {
+            const navLinks = document.getElementById('navLinks');
+            const menuToggle = document.querySelector('.menu-toggle');
+            
+            if (window.innerWidth <= 768) {
+                if (!event.target.closest('.nav-container') && navLinks.classList.contains('active')) {
+                    navLinks.classList.remove('active');
+                    menuToggle.classList.remove('active');
+                }
+            }
+        });
+
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    // Close mobile menu
+                    document.getElementById('navLinks').classList.remove('active');
+                    document.querySelector('.menu-toggle').classList.remove('active');
+                    
+                    // Smooth scroll to target
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add scroll effect to navbar
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 100) {
+                nav.style.background = 'rgba(255, 255, 255, 0.95)';
+                nav.style.boxShadow = '0 5px 20px rgba(0, 0, 0, 0.1)';
+            } else {
+                nav.style.background = 'rgba(255, 255, 255, 0.1)';
+                nav.style.boxShadow = 'none';
+            }
+        });
+
+        // Fix for iOS viewport height
+        function setVhProperty() {
+            let vh = window.innerHeight * 0.01;
+            document.documentElement.style.setProperty('--vh', `${vh}px`);
+        }
+        
+        setVhProperty();
+        window.addEventListener('resize', setVhProperty);
+
+        // Prevent horizontal scrolling on mobile
+        document.body.addEventListener('touchmove', function(e) {
+            if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') {
+                return;
+            }
+            if (window.innerWidth <= 768) {
+                e.preventDefault();
+            }
+        }, { passive: false });
+    </script>
+</body>
+</html>
